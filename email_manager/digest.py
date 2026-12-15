@@ -48,7 +48,7 @@ class Digest:
     sections: Dict[str, List[DigestItem]] = field(default_factory=dict)
     counts: Dict[str, int] = field(default_factory=dict)
     unsubscribe: List[Tuple[str, int]] = field(default_factory=list)
-    title: str = "MailTriage digest"
+    title: str = "Email Manager digest"
 
     @property
     def new_items(self) -> List[DigestItem]:
@@ -92,7 +92,7 @@ def build_digest(
     since: Optional[date] = None,
     now: Optional[datetime] = None,
     max_items: int = 8,
-    title: str = "MailTriage digest",
+    title: str = "Email Manager digest",
 ) -> Digest:
     known = {k.lower() for k in known_keys if k}
     items = [

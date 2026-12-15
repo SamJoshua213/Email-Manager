@@ -7,7 +7,7 @@ import json
 import pytest
 from conftest import OWN, build_raw
 
-from mailtriage.cli import EXIT_CONFIG, EXIT_OK, main, resolve_since
+from email_manager.cli import EXIT_CONFIG, EXIT_OK, main, resolve_since
 
 
 def write_mailbox(directory, count=6):
@@ -58,7 +58,7 @@ def config_file(tmp_path):
 def test_digest_end_to_end(config_file, capsys):
     assert main(["--config", config_file, "--digest"]) == EXIT_OK
     out = capsys.readouterr().out
-    assert "MailTriage digest" in out
+    assert "Email Manager digest" in out
     assert "Scanned **6**" in out
     assert "Anand Rao" in out
     assert "Do today" in out
@@ -87,11 +87,11 @@ def test_apply_dry_run_prints_plan(config_file, capsys):
     assert main(["--config", config_file, "--digest", "--apply", "--dry-run"]) == EXIT_OK
     out = capsys.readouterr().out
     assert "message(s) would change" in out
-    assert "MailTriage/" in out
+    assert "EmailManager/" in out
 
 
 def test_apply_uses_fixture_actions(config_file, capsys):
-    from mailtriage import cli as cli_module
+    from email_manager import cli as cli_module
 
     captured = {}
 
@@ -122,7 +122,7 @@ def test_out_file_written(config_file, tmp_path, capsys):
     target = tmp_path / "digest.md"
     assert main(["--config", config_file, "--digest", "--out", str(target)]) == EXIT_OK
     assert target.exists()
-    assert "MailTriage digest" in target.read_text(encoding="utf-8")
+    assert "Email Manager digest" in target.read_text(encoding="utf-8")
 
 
 def test_bad_since_value(config_file, capsys):
@@ -139,7 +139,7 @@ def test_init_writes_config(tmp_path, capsys):
     target = tmp_path / "fresh.json"
     assert main(["--config", str(target), "--init"]) == EXIT_OK
     assert target.exists()
-    assert "MAILTRIAGE_PASSWORD" in capsys.readouterr().out
+    assert "EMAIL_MANAGER_PASSWORD" in capsys.readouterr().out
 
 
 def test_test_connection_on_mock(config_file, capsys):

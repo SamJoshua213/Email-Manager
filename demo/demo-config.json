@@ -4,7 +4,7 @@
     "port": 993,
     "ssl": true,
     "username": "sam.joshua@vitstudent.ac.in",
-    "password_env": "MAILTRIAGE_PASSWORD",
+    "password_env": "EMAIL_MANAGER_PASSWORD",
     "folder": "INBOX",
     "timeout": 30,
     "max_messages": 500,
@@ -24,13 +24,13 @@
   },
   "digest": {
     "max_items_per_section": 8,
-    "title": "MailTriage digest"
+    "title": "Email Manager digest"
   },
   "store": {
     "path": "demo/state.db"
   },
   "logging": {
-    "path": "demo/mailtriage.log",
+    "path": "demo/email-manager.log",
     "level": "INFO"
   }
 }

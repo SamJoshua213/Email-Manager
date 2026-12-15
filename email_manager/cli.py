@@ -1,4 +1,4 @@
-"""Command line interface for MailTriage."""
+"""Command line interface for Email Manager."""
 
 from __future__ import annotations
 
@@ -26,7 +26,7 @@ from .imap_client import (
 from .llm import refine
 from .store import Store
 
-DEFAULT_CONFIG = "~/.mailtriage/config.json"
+DEFAULT_CONFIG = "~/.email-manager/config.json"
 
 EXIT_OK = 0
 EXIT_ERROR = 1
@@ -35,12 +35,12 @@ EXIT_AUTH = 3
 EXIT_CONNECTION = 4
 EXIT_FOLDER = 5
 
-log = logging.getLogger("mailtriage")
+log = logging.getLogger("email_manager")
 
 
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
-        prog="mailtriage",
+        prog="email-manager",
         description="Read an IMAP inbox, sort it into buckets, and print one short digest.",
     )
     parser.add_argument("--config", default=DEFAULT_CONFIG, help="config file path")
@@ -56,7 +56,7 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--json", action="store_true", help="print a JSON summary instead of the digest")
     parser.add_argument("--no-store", action="store_true", help="do not touch the SQLite store")
     parser.add_argument("--verbose", "-v", action="store_true", help="debug logging to stderr")
-    parser.add_argument("--version", action="version", version=f"mailtriage {__version__}")
+    parser.add_argument("--version", action="version", version=f"email-manager {__version__}")
     return parser
 
 
@@ -295,8 +295,8 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
             return EXIT_CONFIG
         print(f"Wrote starter config to {path}")
         print("Next: fill in imap.host, imap.username, then export your app password:")
-        print("  export MAILTRIAGE_PASSWORD='your app password'")
-        print("  mailtriage --test-connection")
+        print("  export EMAIL_MANAGER_PASSWORD='your app password'")
+        print("  email-manager --test-connection")
         return EXIT_OK
 
     try:

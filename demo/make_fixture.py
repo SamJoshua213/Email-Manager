@@ -177,7 +177,7 @@ def build(entry, index: int, now: datetime) -> str:
         "To": OWN_ADDRESS,
         "Subject": subject,
         "Date": format_datetime(sent),
-        "Message-ID": f"<{filename}-{index}@mailtriage.demo>",
+        "Message-ID": f"<{filename}-{index}@email-manager.demo>",
         "MIME-Version": "1.0",
         "Content-Type": "text/plain; charset=utf-8",
     }

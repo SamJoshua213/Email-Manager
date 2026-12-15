@@ -1,4 +1,4 @@
-# MailTriage
+# Email Manager
 
 A Python CLI that reads your IMAP inbox, sorts every message into one of five
 buckets, and prints a single short digest: what needs an answer today, what is
@@ -9,7 +9,7 @@ Read-only by default. Nothing is moved, labelled or deleted unless you pass
 `--apply`.
 
 ```
-# MailTriage digest - Tue 15 Dec 2026, 13:13
+# Email Manager digest - Tue 15 Dec 2026, 13:13
 
 Scanned **35** message(s) in `INBOX` since 08 Dec 2026. **35 new** since the last run, 0 already reported.
 
@@ -38,7 +38,7 @@ Scanned **35** message(s) in `INBOX` since 08 Dec 2026. **35 new** since the las
 ## Why this is useful
 
 An inbox is a queue with no priority. Forty new messages hide the two that need
-a reply and the one bill that is due on Friday. MailTriage answers one question
+a reply and the one bill that is due on Friday. Email Manager answers one question
 in one screen: what do I actually have to do today.
 
 It also costs nothing to trust. It only ever reads, it keeps its own SQLite file
@@ -86,19 +86,19 @@ question, which is what marketing mail does.
 python3 -m pip install -e .
 #    pip needs setuptools 61 or newer for the pyproject metadata.
 #    On an old pip: python3 -m pip install --upgrade pip, or skip the install
-#    and run everything as "python3 -m mailtriage" from the project folder.
+#    and run everything as "python3 -m email_manager" from the project folder.
 
 # 2. write a starter config
-mailtriage --init                  # writes ~/.mailtriage/config.json
+email-manager --init                  # writes ~/.email-manager/config.json
 
 # 3. edit host and username, then export the app password
-export MAILTRIAGE_PASSWORD='abcd efgh ijkl mnop'
+export EMAIL_MANAGER_PASSWORD='abcd efgh ijkl mnop'
 
 # 4. check the login and the folder list
-mailtriage --test-connection
+email-manager --test-connection
 
 # 5. read your inbox
-mailtriage --digest
+email-manager --digest
 ```
 
 The password is never stored in the config file. Only the name of the
@@ -108,7 +108,7 @@ environment variable is, under `imap.password_env`.
 
 1. Turn on 2-Step Verification: <https://myaccount.google.com/security>
 2. Create an app password: <https://myaccount.google.com/apppasswords>
-3. Use it as `MAILTRIAGE_PASSWORD`. Host `imap.gmail.com`, port 993, SSL on.
+3. Use it as `EMAIL_MANAGER_PASSWORD`. Host `imap.gmail.com`, port 993, SSL on.
 4. Your normal Google password will be rejected. That is expected.
 
 ### Outlook and Microsoft 365 app password
@@ -142,23 +142,23 @@ Proton Mail needs Proton Bridge on `127.0.0.1:1143` with SSL off.
 | `--no-store` | Do not read or write the SQLite store |
 | `-v` | Debug logging to stderr |
 
-Logs go to `~/.mailtriage/mailtriage.log`.
+Logs go to `~/.email-manager/email-manager.log`.
 
 ### Read-only by default
 
 ```bash
-mailtriage --digest --apply --dry-run    # show what would change
-mailtriage --digest --apply              # label in the mailbox
+email-manager --digest --apply --dry-run    # show what would change
+email-manager --digest --apply              # label in the mailbox
 ```
 
-`apply.mode` is `label` (add an IMAP keyword such as `MailTriage/bills`) or
+`apply.mode` is `label` (add an IMAP keyword such as `EmailManager/bills`) or
 `move` (copy to the folder in `apply.folders`, then flag the original deleted).
 `needs_reply` and `other` are never touched. With `--apply`, the digest prints
 how many changes landed and how many failed.
 
 ## Configuration
 
-`~/.mailtriage/config.json`. Missing keys fall back to the defaults, so a
+`~/.email-manager/config.json`. Missing keys fall back to the defaults, so a
 two-line config is valid.
 
 ```json
@@ -168,7 +168,7 @@ two-line config is valid.
     "port": 993,
     "ssl": true,
     "username": "you@gmail.com",
-    "password_env": "MAILTRIAGE_PASSWORD",
+    "password_env": "EMAIL_MANAGER_PASSWORD",
     "folder": "INBOX",
     "timeout": 30,
     "max_messages": 500,
@@ -191,14 +191,14 @@ two-line config is valid.
     "model": "llama3.1",
     "timeout": 20
   },
-  "digest": { "max_items_per_section": 8, "title": "MailTriage digest" },
+  "digest": { "max_items_per_section": 8, "title": "Email Manager digest" },
   "apply": {
     "mode": "label",
-    "keyword_prefix": "MailTriage",
-    "folders": { "bills": "MailTriage/Bills" }
+    "keyword_prefix": "EmailManager",
+    "folders": { "bills": "EmailManager/Bills" }
   },
-  "store": { "path": "~/.mailtriage/mailtriage.db" },
-  "logging": { "path": "~/.mailtriage/mailtriage.log", "level": "INFO" }
+  "store": { "path": "~/.email-manager/email-manager.db" },
+  "logging": { "path": "~/.email-manager/email-manager.log", "level": "INFO" }
 }
 ```
 
@@ -238,39 +238,39 @@ ollama pull llama3.1
 Cron, every morning at 8:
 
 ```cron
-0 8 * * * MAILTRIAGE_PASSWORD='abcd efgh ijkl mnop' /usr/local/bin/mailtriage --digest --out ~/digests/today.md >> ~/.mailtriage/cron.log 2>&1
+0 8 * * * EMAIL_MANAGER_PASSWORD='abcd efgh ijkl mnop' /usr/local/bin/email-manager --digest --out ~/digests/today.md >> ~/.email-manager/cron.log 2>&1
 ```
 
 Better, keep the secret out of the crontab by putting it in an env file that
 only you can read:
 
 ```bash
-# ~/.mailtriage/env
-MAILTRIAGE_PASSWORD='abcd efgh ijkl mnop'
-chmod 600 ~/.mailtriage/env
+# ~/.email-manager/env
+EMAIL_MANAGER_PASSWORD='abcd efgh ijkl mnop'
+chmod 600 ~/.email-manager/env
 ```
 
 ```cron
-0 8 * * * set -a; . $HOME/.mailtriage/env; set +a; /usr/local/bin/mailtriage --digest --out $HOME/digests/today.md
+0 8 * * * set -a; . $HOME/.email-manager/env; set +a; /usr/local/bin/email-manager --digest --out $HOME/digests/today.md
 ```
 
 systemd user timer:
 
 ```ini
-# ~/.config/systemd/user/mailtriage.service
+# ~/.config/systemd/user/email-manager.service
 [Unit]
-Description=MailTriage digest
+Description=Email Manager digest
 
 [Service]
 Type=oneshot
-EnvironmentFile=%h/.mailtriage/env
-ExecStart=%h/.local/bin/mailtriage --digest --out %h/digests/latest.md
+EnvironmentFile=%h/.email-manager/env
+ExecStart=%h/.local/bin/email-manager --digest --out %h/digests/latest.md
 ```
 
 ```ini
-# ~/.config/systemd/user/mailtriage.timer
+# ~/.config/systemd/user/email-manager.timer
 [Unit]
-Description=Run MailTriage every morning
+Description=Run Email Manager every morning
 
 [Timer]
 OnCalendar=*-*-* 08:00:00
@@ -282,8 +282,8 @@ WantedBy=timers.target
 
 ```bash
 systemctl --user daemon-reload
-systemctl --user enable --now mailtriage.timer
-journalctl --user -u mailtriage.service -n 20
+systemctl --user enable --now email-manager.timer
+journalctl --user -u email-manager.service -n 20
 ```
 
 ## Offline demo
@@ -296,10 +296,10 @@ paths.
 ```bash
 bash demo/run_demo.sh                              # the whole walkthrough
 python3 demo/make_fixture.py                       # write demo/mailbox/*.eml
-python3 -m mailtriage --config demo/demo-config.json --digest
-python3 -m mailtriage --config demo/demo-config.json --digest      # second run: 0 new
+python3 -m email_manager --config demo/demo-config.json --digest
+python3 -m email_manager --config demo/demo-config.json --digest      # second run: 0 new
 python3 demo/make_fixture.py --add-new
-python3 -m mailtriage --config demo/demo-config.json --digest      # one new message
+python3 -m email_manager --config demo/demo-config.json --digest      # one new message
 ```
 
 ## Tests
@@ -330,7 +330,7 @@ to end against the offline mailbox.
 ## Layout
 
 ```
-mailtriage/
+email_manager/
   config.py       config loading, defaults, validation
   models.py       Message model and mail-shape signals
   imap_client.py  imaplib wrapper, RFC822 parsing, fetch loop

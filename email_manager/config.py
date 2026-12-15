@@ -1,4 +1,4 @@
-"""Config loading, defaults and validation for MailTriage."""
+"""Config loading, defaults and validation for Email Manager."""
 
 from __future__ import annotations
 
@@ -47,7 +47,7 @@ DEFAULT_CONFIG: Dict[str, Any] = {
         "port": 993,
         "ssl": True,
         "username": "",
-        "password_env": "MAILTRIAGE_PASSWORD",
+        "password_env": "EMAIL_MANAGER_PASSWORD",
         "folder": "INBOX",
         "timeout": 30,
         "max_messages": 500,
@@ -64,18 +64,18 @@ DEFAULT_CONFIG: Dict[str, Any] = {
     },
     "digest": {
         "max_items_per_section": 8,
-        "title": "MailTriage digest",
+        "title": "Email Manager digest",
     },
     "apply": {
         "mode": "label",
-        "keyword_prefix": "MailTriage",
+        "keyword_prefix": "EmailManager",
         "folders": {
-            "bills": "MailTriage/Bills",
-            "newsletters": "MailTriage/Newsletters",
+            "bills": "EmailManager/Bills",
+            "newsletters": "EmailManager/Newsletters",
         },
     },
-    "store": {"path": "~/.mailtriage/mailtriage.db"},
-    "logging": {"path": "~/.mailtriage/mailtriage.log", "level": "INFO"},
+    "store": {"path": "~/.email-manager/email-manager.db"},
+    "logging": {"path": "~/.email-manager/email-manager.log", "level": "INFO"},
 }
 
 
@@ -85,7 +85,7 @@ class ImapConfig:
     port: int = 993
     ssl: bool = True
     username: str = ""
-    password_env: str = "MAILTRIAGE_PASSWORD"
+    password_env: str = "EMAIL_MANAGER_PASSWORD"
     folder: str = "INBOX"
     timeout: int = 30
     max_messages: int = 500
@@ -118,12 +118,12 @@ class Config:
     llm: LlmConfig = field(default_factory=LlmConfig)
     since_days: int = 7
     max_items_per_section: int = 8
-    digest_title: str = "MailTriage digest"
+    digest_title: str = "Email Manager digest"
     apply_mode: str = "label"
-    keyword_prefix: str = "MailTriage"
+    keyword_prefix: str = "EmailManager"
     apply_folders: Dict[str, str] = field(default_factory=dict)
-    store_path: str = "~/.mailtriage/mailtriage.db"
-    log_path: str = "~/.mailtriage/mailtriage.log"
+    store_path: str = "~/.email-manager/email-manager.db"
+    log_path: str = "~/.email-manager/email-manager.log"
     log_level: str = "INFO"
     path: Optional[str] = None
 
@@ -173,7 +173,7 @@ def load_config(path: str) -> Config:
     target = Path(path).expanduser()
     if not target.exists():
         raise ConfigError(
-            f"Config file not found: {target}. Run 'mailtriage --init' to create one."
+            f"Config file not found: {target}. Run 'email-manager --init' to create one."
         )
     try:
         raw = json.loads(target.read_text(encoding="utf-8"))
@@ -246,7 +246,7 @@ def parse_config(raw: Dict[str, Any], path: Optional[str] = None) -> Config:
             port=port,
             ssl=bool(imap_raw.get("ssl", True)),
             username=username,
-            password_env=str(imap_raw.get("password_env", "MAILTRIAGE_PASSWORD")),
+            password_env=str(imap_raw.get("password_env", "EMAIL_MANAGER_PASSWORD")),
             folder=str(imap_raw.get("folder", "INBOX")),
             timeout=int(imap_raw.get("timeout", 30)),
             max_messages=int(imap_raw.get("max_messages", 500)),
@@ -262,12 +262,12 @@ def parse_config(raw: Dict[str, Any], path: Optional[str] = None) -> Config:
         ),
         since_days=since_days,
         max_items_per_section=max(1, max_items),
-        digest_title=str(digest_raw.get("title", "MailTriage digest")),
+        digest_title=str(digest_raw.get("title", "Email Manager digest")),
         apply_mode=apply_mode,
-        keyword_prefix=str(apply_raw.get("keyword_prefix", "MailTriage")),
+        keyword_prefix=str(apply_raw.get("keyword_prefix", "EmailManager")),
         apply_folders={str(k): str(v) for k, v in (apply_raw.get("folders") or {}).items()},
-        store_path=str(store_raw.get("path", "~/.mailtriage/mailtriage.db")),
-        log_path=str(log_raw.get("path", "~/.mailtriage/mailtriage.log")),
+        store_path=str(store_raw.get("path", "~/.email-manager/email-manager.db")),
+        log_path=str(log_raw.get("path", "~/.email-manager/email-manager.log")),
         log_level=str(log_raw.get("level", "INFO")).upper(),
         path=path,
     )

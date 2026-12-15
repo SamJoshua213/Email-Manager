@@ -4,7 +4,7 @@
     "port": 993,
     "ssl": true,
     "username": "you@example.com",
-    "password_env": "MAILTRIAGE_PASSWORD",
+    "password_env": "EMAIL_MANAGER_PASSWORD",
     "folder": "INBOX",
     "timeout": 30,
     "max_messages": 500,
@@ -91,21 +91,21 @@
   },
   "digest": {
     "max_items_per_section": 8,
-    "title": "MailTriage digest"
+    "title": "Email Manager digest"
   },
   "apply": {
     "mode": "label",
-    "keyword_prefix": "MailTriage",
+    "keyword_prefix": "EmailManager",
     "folders": {
-      "bills": "MailTriage/Bills",
-      "newsletters": "MailTriage/Newsletters"
+      "bills": "EmailManager/Bills",
+      "newsletters": "EmailManager/Newsletters"
     }
   },
   "store": {
-    "path": "~/.mailtriage/mailtriage.db"
+    "path": "~/.email-manager/email-manager.db"
   },
   "logging": {
-    "path": "~/.mailtriage/mailtriage.log",
+    "path": "~/.email-manager/email-manager.log",
     "level": "INFO"
   }
 }

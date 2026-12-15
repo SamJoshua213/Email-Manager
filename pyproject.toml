@@ -3,7 +3,7 @@ requires = ["setuptools>=61"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "mailtriage"
+name = "email-manager"
 version = "1.0.0"
 description = "Read-only IMAP inbox triage: sort mail into buckets and print one short digest."
 readme = "README.md"
@@ -12,10 +12,10 @@ license = { text = "MIT" }
 dependencies = []
 
 [project.scripts]
-mailtriage = "mailtriage.cli:main"
+email-manager = "email_manager.cli:main"
 
 [tool.setuptools]
-packages = ["mailtriage"]
+packages = ["email_manager"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

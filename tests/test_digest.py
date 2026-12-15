@@ -6,9 +6,9 @@ from datetime import datetime, timedelta
 
 from conftest import OWN, build_message
 
-from mailtriage.classify import classify
-from mailtriage.config import DEFAULT_RULES
-from mailtriage.digest import (
+from email_manager.classify import classify
+from email_manager.config import DEFAULT_RULES
+from email_manager.digest import (
     build_digest,
     relative_time,
     render_markdown,
@@ -94,7 +94,7 @@ def test_unsubscribe_candidates_counted():
 
 def test_render_markdown_has_all_sections():
     text = render_markdown(make_digest())
-    assert "# MailTriage digest" in text
+    assert "# Email Manager digest" in text
     assert "## Do today" in text
     assert "## Waiting on someone else" in text
     assert "## Notifications & receipts" in text
@@ -106,7 +106,7 @@ def test_render_markdown_has_all_sections():
 
 def test_render_text_is_plain():
     text = render_text(make_digest())
-    assert "MAILTRIAGE DIGEST" in text
+    assert "EMAIL MANAGER DIGEST" in text
     assert "**" not in text
     assert "DO TODAY" in text
 

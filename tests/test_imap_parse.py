@@ -5,8 +5,8 @@ from __future__ import annotations
 import pytest
 from conftest import OWN, FakeIMAP, build_raw
 
-from mailtriage.fixture import FixtureMailbox
-from mailtriage.imap_client import (
+from email_manager.fixture import FixtureMailbox
+from email_manager.imap_client import (
     ConnectionError,
     FolderError,
     extract_body,
@@ -141,11 +141,11 @@ def test_fixture_mailbox_roundtrip(tmp_path):
     assert box.list_folders() == ["INBOX"]
     messages = box.fetch("INBOX", date.today() - timedelta(days=2))
     assert len(messages) == 2
-    box.add_keyword("a", "MailTriage/bills")
-    box.move("b", "MailTriage/Newsletters")
+    box.add_keyword("a", "EmailManager/bills")
+    box.move("b", "EmailManager/Newsletters")
     assert box.actions == [
-        {"uid": "a", "action": "label", "target": "MailTriage/bills"},
-        {"uid": "b", "action": "move", "target": "MailTriage/Newsletters"},
+        {"uid": "a", "action": "label", "target": "EmailManager/bills"},
+        {"uid": "b", "action": "move", "target": "EmailManager/Newsletters"},
     ]
 
 
@@ -157,7 +157,7 @@ def test_fixture_mailbox_rejects_missing_dir(tmp_path):
 def test_bad_login_raises_auth_error(monkeypatch):
     import imaplib
 
-    import mailtriage.imap_client as module
+    import email_manager.imap_client as module
 
     class Refusing:
         def __init__(self, *args, **kwargs):
@@ -174,7 +174,7 @@ def test_bad_login_raises_auth_error(monkeypatch):
 
 
 def test_unreachable_server_raises_connection_error(monkeypatch):
-    import mailtriage.imap_client as module
+    import email_manager.imap_client as module
 
     def refuse(*args, **kwargs):
         raise OSError("Connection refused")

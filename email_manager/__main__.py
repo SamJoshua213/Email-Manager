@@ -1,4 +1,4 @@
-"""Entry point for ``python -m mailtriage``."""
+"""Entry point for ``python -m email_manager``."""
 
 import sys
 

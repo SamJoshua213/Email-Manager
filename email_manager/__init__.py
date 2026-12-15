@@ -1,4 +1,4 @@
-"""MailTriage - read-only IMAP inbox triage that produces one short digest."""
+"""Email Manager - read-only IMAP inbox triage that produces one short digest."""
 
 __version__ = "1.0.0"
 

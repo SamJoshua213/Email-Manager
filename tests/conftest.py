@@ -11,8 +11,8 @@ import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from mailtriage.imap_client import parse_message  # noqa: E402
-from mailtriage.models import Message  # noqa: E402
+from email_manager.imap_client import parse_message  # noqa: E402
+from email_manager.models import Message  # noqa: E402
 
 OWN = "sam.joshua@vitstudent.ac.in"
 

@@ -6,9 +6,9 @@ from datetime import datetime, timedelta
 
 from conftest import OWN, build_message
 
-from mailtriage.classify import classify
-from mailtriage.config import DEFAULT_RULES
-from mailtriage.store import Store
+from email_manager.classify import classify
+from email_manager.config import DEFAULT_RULES
+from email_manager.store import Store
 
 
 def pair(**kwargs):

@@ -4,14 +4,14 @@ from __future__ import annotations
 
 from conftest import OWN, build_message
 
-from mailtriage.classify import (
+from email_manager.classify import (
     classify,
     is_waiting_on_someone,
     keyword_hits,
     needs_action_today,
     summarise,
 )
-from mailtriage.config import DEFAULT_RULES
+from email_manager.config import DEFAULT_RULES
 
 RULES = DEFAULT_RULES
 

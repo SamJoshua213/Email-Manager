@@ -6,7 +6,7 @@ import json
 
 import pytest
 
-from mailtriage.config import (
+from email_manager.config import (
     ConfigError,
     example_config,
     load_config,
@@ -158,7 +158,7 @@ def test_resolved_paths_expand_home(tmp_path, monkeypatch):
     monkeypatch.setenv("HOME", str(tmp_path))
     cfg = parse_config({"imap": {"host": "h", "username": "u"}})
     assert str(tmp_path) in cfg.resolved_store_path()
-    assert cfg.resolved_store_path().endswith("mailtriage.db")
+    assert cfg.resolved_store_path().endswith("email-manager.db")
 
 
 def test_mock_dir_accepted():
