@@ -1,0 +1,111 @@
+{
+  "imap": {
+    "host": "imap.gmail.com",
+    "port": 993,
+    "ssl": true,
+    "username": "you@example.com",
+    "password_env": "MAILTRIAGE_PASSWORD",
+    "folder": "INBOX",
+    "timeout": 30,
+    "max_messages": 500,
+    "mock_dir": ""
+  },
+  "window": {
+    "since_days": 7
+  },
+  "rules": {
+    "own_addresses": [],
+    "vip_senders": [],
+    "ignore_senders": [],
+    "bill_keywords": [
+      "invoice",
+      "amount due",
+      "payment due",
+      "due date",
+      "total due",
+      "statement",
+      "autopay",
+      "auto-pay",
+      "renewal",
+      "subscription",
+      "minimum due",
+      "outstanding",
+      "emi",
+      "billing",
+      "pay now"
+    ],
+    "notification_keywords": [
+      "receipt",
+      "order confirmation",
+      "your order",
+      "shipped",
+      "out for delivery",
+      "tracking",
+      "verification code",
+      "one-time code",
+      "otp",
+      "security alert",
+      "password",
+      "sign-in",
+      "ticket",
+      "booking confirmed",
+      "itinerary",
+      "application received",
+      "appointment",
+      "registered successfully",
+      "delivered"
+    ],
+    "newsletter_keywords": [
+      "newsletter",
+      "webinar",
+      "sale",
+      "% off",
+      "discount",
+      "offer ends",
+      "digest",
+      "weekly roundup",
+      "new arrivals",
+      "limited time"
+    ],
+    "reply_keywords": [
+      "can you",
+      "could you",
+      "please send",
+      "please confirm",
+      "let me know",
+      "are you available",
+      "do you have",
+      "waiting for your",
+      "need your",
+      "your thoughts",
+      "rsvp",
+      "confirm your attendance"
+    ]
+  },
+  "llm": {
+    "enabled": false,
+    "provider": "ollama",
+    "base_url": "http://localhost:11434",
+    "model": "llama3.1",
+    "timeout": 20
+  },
+  "digest": {
+    "max_items_per_section": 8,
+    "title": "MailTriage digest"
+  },
+  "apply": {
+    "mode": "label",
+    "keyword_prefix": "MailTriage",
+    "folders": {
+      "bills": "MailTriage/Bills",
+      "newsletters": "MailTriage/Newsletters"
+    }
+  },
+  "store": {
+    "path": "~/.mailtriage/mailtriage.db"
+  },
+  "logging": {
+    "path": "~/.mailtriage/mailtriage.log",
+    "level": "INFO"
+  }
+}

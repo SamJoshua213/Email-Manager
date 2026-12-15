@@ -1,0 +1,36 @@
+{
+  "imap": {
+    "host": "imap.example.com",
+    "port": 993,
+    "ssl": true,
+    "username": "sam.joshua@vitstudent.ac.in",
+    "password_env": "MAILTRIAGE_PASSWORD",
+    "folder": "INBOX",
+    "timeout": 30,
+    "max_messages": 500,
+    "mock_dir": "demo/mailbox"
+  },
+  "window": {
+    "since_days": 7
+  },
+  "rules": {
+    "own_addresses": [
+      "sam.joshua@vitstudent.ac.in"
+    ],
+    "vip_senders": [
+      "anand.rao@vitstudent.ac.in",
+      "suresh.kumar@techcorp.com"
+    ]
+  },
+  "digest": {
+    "max_items_per_section": 8,
+    "title": "MailTriage digest"
+  },
+  "store": {
+    "path": "demo/state.db"
+  },
+  "logging": {
+    "path": "demo/mailtriage.log",
+    "level": "INFO"
+  }
+}

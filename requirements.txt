@@ -1,0 +1,4 @@
+# MailTriage has no runtime dependencies: imaplib, email, sqlite3, urllib and
+# argparse all ship with Python 3.9+.
+# Test-only dependency:
+pytest>=7.0
